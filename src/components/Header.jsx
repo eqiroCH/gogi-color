@@ -2,9 +2,8 @@
 // Props: path – aktuelle Route (für aria-current)
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Logo from './Logo'
-import { IconArrowRight, IconChevronDown, IconClose, IconInstagram, IconMail, IconMenu, IconPhone } from './Icons'
+import { IconArrowRight, IconChevronDown, IconInstagram, IconMail, IconPhone } from './Icons'
 import { OFFER_HREF, ariaCurrent, primaryLinks, serviceLinks, servicePagePaths } from './nav'
-import { servicesIntro } from '../content/home'
 import { site, telHref } from '../site'
 import './Header.css'
 
@@ -18,18 +17,45 @@ function setPageLocked(locked) {
   })
 }
 
+// Vorschaubild einer Leistung. Bilder erst nach dem ersten Öffnen laden,
+// damit nicht jede Seite sechs Fotos für ein geschlossenes Menü holt.
+function Thumb({ src, show, className }) {
+  return (
+    <span className={className} aria-hidden="true">
+      {show && <img src={src} alt="" width="160" height="120" decoding="async" />}
+    </span>
+  )
+}
+
 export default function Header({ path }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const [imagesReady, setImagesReady] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const menuButtonRef = useRef(null)
   const servicesButtonRef = useRef(null)
   const dropdownRef = useRef(null)
+  const hoverTimer = useRef(null)
 
   const isServicePage = servicePagePaths.includes(path)
 
   const closeMenu = useCallback(() => {
     setPageLocked(false)
     setMenuOpen(false)
+  }, [])
+
+  const openServices = (open) => {
+    clearTimeout(hoverTimer.current)
+    if (open) setImagesReady(true)
+    setServicesOpen(open)
+  }
+
+  // Schatten unter der Kopfzeile, sobald gescrollt wurde
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   // Mobiles Menü: Sperre, Escape, beim Wechsel auf Desktop-Breite schliessen
@@ -73,13 +99,34 @@ export default function Header({ path }) {
     }
   }, [servicesOpen])
 
+  useEffect(() => () => clearTimeout(hoverTimer.current), [])
+
   // Fokus verlässt das Leistungs-Menü → schliessen
   const onDropdownBlur = (event) => {
     if (event.relatedTarget && !dropdownRef.current?.contains(event.relatedTarget)) setServicesOpen(false)
   }
 
+  // Mit der Maus: beim Darüberfahren öffnen, beim Verlassen kurz verzögert schliessen
+  const onDropdownEnter = (event) => {
+    if (event.pointerType === 'mouse') openServices(true)
+  }
+  const onDropdownLeave = (event) => {
+    if (event.pointerType !== 'mouse') return
+    clearTimeout(hoverTimer.current)
+    hoverTimer.current = setTimeout(() => setServicesOpen(false), 180)
+  }
+
+  const toggleMenu = () => {
+    if (menuOpen) {
+      closeMenu()
+    } else {
+      setImagesReady(true)
+      setMenuOpen(true)
+    }
+  }
+
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`}>
       <a className="skip-link" href="#inhalt">
         Zum Inhalt springen
       </a>
@@ -91,42 +138,45 @@ export default function Header({ path }) {
 
         <nav className="site-nav" aria-label="Hauptnavigation">
           <ul className="site-nav__list">
-            <li className="site-nav__item" ref={dropdownRef} onBlur={onDropdownBlur}>
+            <li
+              className="site-nav__item site-nav__item--dropdown"
+              ref={dropdownRef}
+              onBlur={onDropdownBlur}
+              onPointerEnter={onDropdownEnter}
+              onPointerLeave={onDropdownLeave}
+            >
               <button
                 type="button"
                 ref={servicesButtonRef}
                 className={`site-nav__link site-nav__trigger${isServicePage ? ' is-active' : ''}`}
                 aria-expanded={servicesOpen}
                 aria-controls="nav-leistungen"
-                onClick={() => setServicesOpen((open) => !open)}
+                onClick={() => openServices(!servicesOpen)}
               >
                 Leistungen
                 <IconChevronDown size={16} />
               </button>
 
-              <div id="nav-leistungen" className={`mega${servicesOpen ? ' is-open' : ''}`}>
-                <div className="container mega__inner">
-                  <ul className="mega__list">
-                    {serviceLinks.map((link) => (
-                      <li key={link.href}>
-                        <a href={link.href} className="mega__link" aria-current={ariaCurrent(path, link.href)}>
-                          <span className="mega__title">
-                            {link.label}
-                            <IconArrowRight size={16} />
-                          </span>
-                          <span className="mega__text">{link.text}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mega__aside">
-                    <p className="eyebrow">{servicesIntro.eyebrow}</p>
-                    <p className="mega__lead">{servicesIntro.lead}</p>
-                    <a href="/#leistungen" className="link-arrow">
-                      Alle Leistungen im Überblick
-                      <IconArrowRight />
-                    </a>
-                  </div>
+              <div id="nav-leistungen" className={`dropdown${servicesOpen ? ' is-open' : ''}`}>
+                <ul className="dropdown__list">
+                  {serviceLinks.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} className="dropdown__link" aria-current={ariaCurrent(path, link.href)}>
+                        <Thumb src={link.image} show={imagesReady} className="dropdown__thumb" />
+                        <span className="dropdown__body">
+                          <span className="dropdown__title">{link.label}</span>
+                          <span className="dropdown__text">{link.text}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="dropdown__footer">
+                  <span>Unverbindliche Besichtigung vor Ort</span>
+                  <a href="/#leistungen" className="dropdown__all">
+                    Alle Leistungen
+                    <IconArrowRight size={16} />
+                  </a>
                 </div>
               </div>
             </li>
@@ -151,71 +201,84 @@ export default function Header({ path }) {
           className="menu-toggle"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+          aria-label={menuOpen ? 'Menü schliessen' : 'Menü öffnen'}
+          onClick={toggleMenu}
         >
-          <span className="menu-toggle__label">Menü</span>
-          {menuOpen ? <IconClose size={22} /> : <IconMenu size={22} />}
+          <span className="menu-toggle__label" aria-hidden="true">
+            Menü
+          </span>
+          <span className="menu-toggle__icon" aria-hidden="true">
+            <span />
+            <span />
+          </span>
         </button>
       </div>
 
       <div id="mobile-menu" className={`mobile-menu${menuOpen ? ' is-open' : ''}`}>
         <nav className="container mobile-menu__inner" aria-label="Menü">
-          <p className="eyebrow">Leistungen</p>
-          <ul className="mobile-menu__services">
-            {serviceLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={closeMenu} aria-current={ariaCurrent(path, link.href)}>
-                  {link.label}
-                  <IconArrowRight size={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <section className="mobile-menu__block" style={{ '--i': 0 }}>
+            <p className="mobile-menu__label">Leistungen</p>
+            <ul className="mobile-menu__services">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} onClick={closeMenu} aria-current={ariaCurrent(path, link.href)}>
+                    <Thumb src={link.image} show={imagesReady} className="mobile-menu__thumb" />
+                    <span className="mobile-menu__service">{link.label}</span>
+                    <IconArrowRight size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-          <ul className="mobile-menu__links">
-            {primaryLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={closeMenu} aria-current={ariaCurrent(path, link.href)}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a href="/#faq" onClick={closeMenu}>
-                Häufige Fragen
-              </a>
-            </li>
-          </ul>
-
-          <a href={OFFER_HREF} className="btn btn--primary btn--lg btn--block" onClick={closeMenu}>
-            Offerte anfragen
-            <IconArrowRight />
-          </a>
-
-          <ul className="mobile-menu__contact">
-            {site.phone && (
+          <section className="mobile-menu__block" style={{ '--i': 1 }}>
+            <p className="mobile-menu__label">Mehr erfahren</p>
+            <ul className="mobile-menu__links">
+              {primaryLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} onClick={closeMenu} aria-current={ariaCurrent(path, link.href)}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
               <li>
-                <a href={telHref(site.phone)}>
-                  <IconPhone size={18} />
-                  {site.phone}
+                <a href="/#faq" onClick={closeMenu}>
+                  Häufige Fragen
                 </a>
               </li>
-            )}
-            <li>
-              <a href={`mailto:${site.email}`}>
-                <IconMail size={18} />
-                {site.email}
-              </a>
-            </li>
-            {site.instagram && (
+            </ul>
+          </section>
+
+          <section className="mobile-menu__block mobile-menu__cta" style={{ '--i': 2 }}>
+            <a href={OFFER_HREF} className="btn btn--primary btn--lg btn--block" onClick={closeMenu}>
+              Offerte anfragen
+              <IconArrowRight />
+            </a>
+            <ul className="mobile-menu__contact">
+              {site.phone && (
+                <li>
+                  <a href={telHref(site.phone)}>
+                    <IconPhone size={18} />
+                    Anrufen
+                  </a>
+                </li>
+              )}
               <li>
-                <a href={site.instagram} target="_blank" rel="noopener noreferrer">
-                  <IconInstagram size={18} />
-                  {site.instagramHandle}
+                <a href={`mailto:${site.email}`}>
+                  <IconMail size={18} />
+                  E-Mail
                 </a>
               </li>
-            )}
-          </ul>
+              {site.instagram && (
+                <li>
+                  <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+                    <IconInstagram size={18} />
+                    Instagram
+                  </a>
+                </li>
+              )}
+            </ul>
+          </section>
         </nav>
       </div>
     </header>

@@ -212,7 +212,7 @@ fieldset {
   justify-items: center;
   gap: 0.375rem;
   padding: var(--space-md);
-  background: var(--color-kalk);
+  background: var(--color-sand);
   border: 1.5px dashed var(--color-line-strong);
   border-radius: var(--radius-sm);
   color: var(--text-soft);
