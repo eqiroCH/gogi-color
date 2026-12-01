@@ -7,7 +7,7 @@
 //
 // Section-Props:
 //   id        – Anker (z. B. "faq")
-//   variant   – 'default' (Kalk) | 'alt' (Sand) | 'paper' (Weiss) | 'dark' (Tannengrün, Text hell)
+//   variant   – 'default' (Kalk) | 'alt' (Sand) | 'paper' (Weiss) | 'dark' (Anthrazit, Text hell)
 //   tight     – weniger Abstand oben/unten
 //   width     – 'default' | 'wide' | 'narrow' (Containerbreite)
 //   rule      – Haarlinie oben (für zwei gleichfarbige Abschnitte hintereinander)

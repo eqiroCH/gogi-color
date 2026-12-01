@@ -43,7 +43,7 @@
 /* Platzhalter nach dem Footer: genau so hoch wie die Leiste */
 .mobile-bar-spacer {
   height: calc(var(--mobilebar-h) + env(safe-area-inset-bottom, 0px));
-  background: var(--color-tanne);
+  background: var(--color-anthrazit);
 }
 
 .mobile-bar.is-tucked {

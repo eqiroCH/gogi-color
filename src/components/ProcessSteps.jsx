@@ -4,7 +4,7 @@
 //   eyebrow, title, lead – Standard aus process; lead={null} blendet den Lead aus
 //   steps    – [[Titel, Text], …] (z. B. offerte.next mit 3 Schritten)
 //   id       – Anker, Standard 'ablauf'
-//   variant  – 'dark' (Standard, Tannengrün) | 'default' | 'alt'
+//   variant  – 'dark' (Standard, Anthrazit) | 'default' | 'alt'
 //   children – optionale Aktionen unter dem Abschnittskopf
 import { Section, SectionHeader } from './Section'
 import { process } from '../content/home'

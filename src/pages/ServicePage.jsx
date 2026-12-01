@@ -3,7 +3,7 @@
 //
 // Aufbau (Hintergründe abwechselnd, ein dunkler Abschnitt):
 //   PageHeader (Kalk) → Einleitung (Kalk) → Leistungsumfang + Info-Box (Sand, #leistungsumfang)
-//   → Ablauf (Tannengrün, #ablauf) → FAQ (Kalk, #faq) → Weitere Leistungen (Sand) → CTA (Kalk)
+//   → Ablauf (Anthrazit, #ablauf) → FAQ (Kalk, #faq) → Weitere Leistungen (Sand) → CTA (Kalk)
 // Die Info-Box ist optional (Verwaltungen hat keine) und trägt page.info.id als Anker
 // (/innenmalerei#farbberatung wird von der Startseite verlinkt).
 import PageHeader from '../components/PageHeader'

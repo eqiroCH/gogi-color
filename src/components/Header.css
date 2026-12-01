@@ -28,7 +28,7 @@
 /* Beim Scrollen: weicher Schatten statt harter Linie */
 .site-header.is-scrolled {
   border-bottom-color: transparent;
-  box-shadow: 0 8px 24px -16px rgba(21, 42, 36, 0.35);
+  box-shadow: 0 8px 24px -16px rgba(38, 34, 29, 0.35);
 }
 
 /* Mobiles Menü offen: Kopfzeile deckend, damit nichts durchscheint */
@@ -158,7 +158,7 @@
   background: var(--color-papier);
   border: 1px solid var(--color-line);
   border-radius: 1.25rem;
-  box-shadow: 0 30px 60px -24px rgba(21, 42, 36, 0.35), 0 4px 14px -6px rgba(21, 42, 36, 0.12);
+  box-shadow: 0 30px 60px -24px rgba(38, 34, 29, 0.35), 0 4px 14px -6px rgba(38, 34, 29, 0.12);
   visibility: hidden;
   opacity: 0;
   transform: translateY(-6px) scale(0.985);
@@ -293,7 +293,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  color: var(--color-tanne);
+  color: var(--color-anthrazit);
   font-weight: var(--fw-semibold);
   text-decoration: none;
 }
@@ -311,18 +311,22 @@
   gap: 0.625rem;
   min-height: var(--tap);
   padding: 0.5rem 0.625rem 0.5rem 1rem;
-  background: var(--color-tanne);
+  background: var(--color-ocker-wash);
   border: 0;
   border-radius: var(--radius-pill);
-  color: var(--color-papier);
+  color: var(--color-tinte);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   line-height: 1;
   transition: background-color var(--dur-fast) var(--ease);
 }
 
+.menu-toggle:hover {
+  background: var(--color-ocker-pale);
+}
+
 .menu-toggle[aria-expanded='true'] {
-  background: var(--color-tinte);
+  background: var(--color-ocker);
 }
 
 /* Zwei Striche, die sich beim Öffnen zum X drehen */
@@ -333,7 +337,7 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .menu-toggle__icon span {
@@ -549,5 +553,5 @@
 }
 
 .mobile-menu__contact svg {
-  color: var(--color-tanne);
+  color: var(--color-anthrazit);
 }

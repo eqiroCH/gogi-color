@@ -3,11 +3,11 @@
 ## Idee: «Ladenschild & Farbmuster»
 
 Gogi Color soll wirken wie ein gut geführtes Zürcher Handwerksgeschäft: ruhig, präzise, vertrauenswürdig.
-Die Farben stammen vom klassischen Ladenschild (Tannengrün mit Ocker/Gold, passend zum goldenen Logo auf
+Die Farben stammen vom klassischen Ladenschild (Anthrazit mit Ocker/Gold, passend zum goldenen Logo auf
 Instagram) und von der frisch gestrichenen Wand (Kalkweiss, Sandstein). Die Formensprache ist die einer
 **Farbmusterkarte**: weiche Ecken (Buttons als Pille, Karten 16 px), feine Haarlinien, kleine **Farbpunkte** vor Kleintiteln
 und Ocker-Häkchen vor Listenpunkten und die **Farbtonkarte** (ein Ockerton in drei Nuancen) als Markenzeichen im Logo, am Bildrand
-und am CTA-Band. Farbe setzen wir sparsam ein. Ocker ist für die Hauptaktion und kleine Akzente da, Tannengrün
+und am CTA-Band. Farbe setzen wir sparsam ein. Ocker ist für die Hauptaktion und kleine Akzente da, Anthrazit
 für einen dunklen Abschnitt pro Seite und den Footer.
 
 Schriften: **Fraunces** (weiche Serif mit `SOFT` 100, Überschriften) und **Archivo** (Grotesk, Text und Bedienung). Beide sind
@@ -51,20 +51,20 @@ selbst gehostet über `@fontsource-variable/*` und werden in `src/main.jsx` impo
 |---|---|---|---|
 | `--color-kalk` | `#ffffff` | Seitenhintergrund Weiss (Standard-Abschnitt) | – |
 | `--color-papier` | `#ffffff` | Karten, Panels, Formulare | – |
-| `--color-sand` | `#f3f5f4` | Alternativer Abschnitt, helles Grüngrau; Flächen in Menüs und Formularen | – |
-| `--color-sand-dark` | `#e6eae8` | Flächen auf Grüngrau, Hover | – |
-| `--color-tinte` | `#1d2421` | Haupttext, Überschriften | 14:1 auf Kalk |
-| `--color-tinte-soft` | `#4a524d` | Fliesstext sekundär, Leads | 7.2:1 Kalk, 6.4:1 Sand |
-| `--color-tinte-muted` | `#5d635d` | Meta, Quellen, Beschriftungen | 5.5:1 Kalk, 4.9:1 Sand |
-| `--color-tanne` | `#1e3a32` | Dunkle Abschnitte, Footer, Icons auf hell | Kalk darauf 11:1 |
-| `--color-tanne-light` | `#2a4a40` | Karten auf Tannengrün | – |
+| `--color-sand` | `#f9f2e3` | Alternativer Abschnitt im hellen Goldton; Flächen in Menüs und Formularen | – |
+| `--color-sand-dark` | `#f1e5cb` | Flächen auf Goldton, Hover | – |
+| `--color-tinte` | `#1f1c18` | Haupttext, Überschriften (warmes Schwarz) | 17:1 auf Weiss |
+| `--color-tinte-soft` | `#4d4842` | Fliesstext sekundär, Leads | 9:1 Weiss |
+| `--color-tinte-muted` | `#625c54` | Meta, Quellen, Beschriftungen | ≥ 5.5:1 auch auf Goldton |
+| `--color-anthrazit` | `#26221d` | Dunkle Abschnitte, Footer, Icons auf hell (warmes Anthrazit, kein Grün) | Weiss darauf 15:1 |
+| `--color-anthrazit-light` | `#36312a` | Karten und Linien auf Anthrazit | – |
 | `--color-ocker` | `#c8963e` | **Hauptbutton** (Text Tinte, 6:1), Farbpunkte, Akzentlinien, Pinselstrich (hell) | – |
 | `--color-ocker-hover` | `#b5842f` | Hover Hauptbutton | Tinte 4.8:1 |
-| `--color-ocker-light` | `#e7c98a` | Ocker als Text auf Tannengrün | 7.7:1 |
+| `--color-ocker-light` | `#e7c98a` | Ocker als Text auf Anthrazit | 7.7:1 |
 | `--color-ocker-pale` | `#f3e6c8` | Helle Hinweisflächen, Icon-Kacheln | Tinte 12.8:1 |
 | `--color-ocker-text` | `#7a581b` | Ocker als **Text** auf hell (Kleintitel, Nummern) | 5.2:1 Sand, 5.8:1 Kalk |
-| `--color-line` | `#e1e5e3` | Haarlinien (dekorativ) | – |
-| `--color-line-strong` | `#868c88` | Rahmen von Eingabefeldern | ≥ 3:1 auf Weiss |
+| `--color-line` | `#ebe4d6` | Haarlinien (dekorativ) | – |
+| `--color-line-strong` | `#8d8679` | Rahmen von Eingabefeldern | ≥ 3:1 auf Weiss |
 | `--color-error` / `--color-success` | `#a3321f` / `#2f6b4a` | Formularmeldungen | 6.9:1 |
 
 **Semantische Variablen** (wechseln auf dunklem Grund automatisch): `--bg`, `--surface`, `--text`,
@@ -118,7 +118,7 @@ Ocker **nie** als Textfarbe auf hellem Grund (zu wenig Kontrast), dafür gibt es
 | Klasse | Zweck |
 |---|---|
 | `.container`, `--wide`, `--narrow` | Inhaltsbreite mit Seitenrand |
-| `.section` + `--default` (Kalk) / `--alt` (Sand) / `--paper` (Weiss) / `--dark` (Tannengrün) | Abschnitt mit `--section-y` oben/unten |
+| `.section` + `--default` (Kalk) / `--alt` (Sand) / `--paper` (Weiss) / `--dark` (Anthrazit) | Abschnitt mit `--section-y` oben/unten |
 | `.section--tight` | weniger Abstand |
 | `.section--rule` | Haarlinie oben (zwei gleichfarbige Abschnitte hintereinander) |
 | `.section--flush-top` | ohne Abstand oben |
@@ -131,7 +131,7 @@ Ocker **nie** als Textfarbe auf hellem Grund (zu wenig Kontrast), dafür gibt es
 | `.stack` | Abstand zwischen Geschwistern (`--stack` setzen, Standard 16 px) |
 | `.visually-hidden`, `.text-soft`, `.text-muted`, `.nowrap`, `.tabular` | Hilfsklassen |
 
-**Reihenfolge der Hintergründe:** Weiss (`--default`) und Grüngrau (`--alt`) abwechseln. Höchstens **ein** dunkler Abschnitt
+**Reihenfolge der Hintergründe:** Weiss (`--default`) und heller Goldton (`--alt`) abwechseln. Kein Grün in der Oberfläche. Höchstens **ein** dunkler Abschnitt
 (`ProcessSteps` oder ein eigener) pro Seite, plus CTA-Tafel und Footer. Nie zwei Sand-Abschnitte direkt hintereinander.
 
 ---
@@ -278,7 +278,7 @@ Neue Icons im selben Stil (24×24, `stroke`, runde Enden) in `Icons.jsx` ergänz
 <a class="btn btn--primary btn--lg" href="/offerte">Offerte anfragen <IconArrowRight /></a>
 <a class="btn btn--secondary" href="#leistungsumfang">Leistungsumfang</a>
 <a class="btn btn--on-dark" href="…">…</a>           <!-- helle Kontur auf dunklem Grund ohne .on-dark -->
-<a class="btn btn--dark" href="…">…</a>              <!-- ruhige Tannengrün-Fläche -->
+<a class="btn btn--dark" href="…">…</a>              <!-- ruhige Anthrazit-Fläche -->
 <a class="link-arrow" href="/kosten">Kostenfaktoren & Richtwerte <IconArrowRight /></a>
 <div class="actions actions--stack">…Buttons…</div>   <!-- Reihe, unter 30em volle Breite -->
 ```
@@ -431,7 +431,7 @@ Serif (`--fs-h3`), Absätze mit 1em Abstand, Links unterstrichen. Max. Zeilenlä
 
 **Don't**
 - Keine neuen Farben, Verläufe, Glassmorphism, Emoji, runde Pillen-Buttons, grosse Schatten.
-- Ocker nicht als Textfarbe auf hell, Tannengrün nicht für grosse Flächen hintereinander.
+- Ocker nicht als Textfarbe auf hell, Anthrazit nicht für grosse Flächen hintereinander.
 - Keine Animationen, die Inhalte verzögern (kein Einblenden beim Scrollen).
 - Kein Eszett (immer «ss»), keine erfundenen Zahlen, Bewertungen, Garantien oder Jahreszahlen.
 - Keine globalen Klassen in Seiten-CSS überschreiben, keine Klassen ohne Seitenpräfix anlegen.
@@ -460,5 +460,5 @@ oder `.feature-grid`) + `ContactList`. Die mobile Leiste ist hier aus.
 
 - Kopfzeile weiss, halbtransparent mit Unschärfe (auf `::before`, damit das fixierte Handy-Menü nicht an den Header gebunden wird). Beim Scrollen weicher Schatten statt Linie.
 - Desktop: Punkte als runde Flächen, Hover im hellen Goldton (`--color-ocker-wash` `#f6ecd6`), aktive Seite ebenso mit Ockerpunkt. «Leistungen» öffnet eine schwebende Karte (`.dropdown`) mit Vorschaubild, Titel und Kurztext je Leistung; mit der Maus beim Darüberfahren, sonst per Klick/Tastatur.
-- Handy: Menü-Knopf in Tannengrün, Striche drehen sich zum X. Das Menü zeigt Leistungen als Zeilen mit Vorschaubild, weitere Seiten als runde Chips, unten «Offerte anfragen» und Kontakt-Chips. Die Blöcke blenden gestaffelt ein.
+- Handy: Menü-Knopf im hellen Goldton (offen: Ocker), Striche drehen sich zum X. Das Menü zeigt Leistungen als Zeilen mit Vorschaubild, weitere Seiten als runde Chips, unten «Offerte anfragen» und Kontakt-Chips. Die Blöcke blenden gestaffelt ein.
 - Vorschaubilder werden erst nach dem ersten Öffnen geladen.
