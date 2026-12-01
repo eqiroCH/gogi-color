@@ -459,6 +459,6 @@ oder `.feature-grid`) + `ContactList`. Die mobile Leiste ist hier aus.
 ## Navigation (Stand Dezember 2026)
 
 - Kopfzeile weiss, halbtransparent mit Unschärfe (auf `::before`, damit das fixierte Handy-Menü nicht an den Header gebunden wird). Beim Scrollen weicher Schatten statt Linie.
-- Desktop: Punkte als runde Flächen, Hover hellgrau, aktive Seite hellgrau mit Ockerpunkt. «Leistungen» öffnet eine schwebende Karte (`.dropdown`) mit Vorschaubild, Titel und Kurztext je Leistung; mit der Maus beim Darüberfahren, sonst per Klick/Tastatur.
+- Desktop: Punkte als runde Flächen, Hover im hellen Goldton (`--color-ocker-wash` `#f6ecd6`), aktive Seite ebenso mit Ockerpunkt. «Leistungen» öffnet eine schwebende Karte (`.dropdown`) mit Vorschaubild, Titel und Kurztext je Leistung; mit der Maus beim Darüberfahren, sonst per Klick/Tastatur.
 - Handy: Menü-Knopf in Tannengrün, Striche drehen sich zum X. Das Menü zeigt Leistungen als Zeilen mit Vorschaubild, weitere Seiten als runde Chips, unten «Offerte anfragen» und Kontakt-Chips. Die Blöcke blenden gestaffelt ein.
 - Vorschaubilder werden erst nach dem ersten Öffnen geladen.

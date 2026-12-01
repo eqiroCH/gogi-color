@@ -79,7 +79,7 @@
   position: relative;
 }
 
-/* Punkte als runde Flächen: beim Hover hellgrau, aktiv mit Ockerpunkt */
+/* Punkte als runde Flächen: beim Hover heller Goldton, aktiv zusätzlich mit Ockerpunkt */
 .site-nav__link {
   position: relative;
   display: inline-flex;
@@ -101,12 +101,12 @@
 
 .site-nav__link:hover,
 .site-nav__trigger[aria-expanded='true'] {
-  background: var(--color-sand);
+  background: var(--color-ocker-wash);
 }
 
 .site-nav__link[aria-current='page'],
 .site-nav__link.is-active {
-  background: var(--color-sand);
+  background: var(--color-ocker-wash);
   font-weight: var(--fw-semibold);
 }
 
@@ -211,7 +211,7 @@
 
 .dropdown__link:hover,
 .dropdown__link:focus-visible {
-  background: var(--color-sand);
+  background: var(--color-ocker-wash);
 }
 
 .dropdown__link[aria-current='page'] {

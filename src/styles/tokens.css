@@ -21,7 +21,8 @@
   --color-ocker: #c8963e;       /* Markenakzent & Hauptbutton (Text darauf: Tinte, 6:1) */
   --color-ocker-hover: #b5842f;
   --color-ocker-light: #e7c98a; /* Ocker auf dunklem Grund (Text ok, 7.7:1 auf Tanne) */
-  --color-ocker-pale: #f3e6c8;  /* Sehr helle Ockerfläche (Hinweise) */
+  --color-ocker-pale: #f3e6c8;  /* Sehr helle Ockerfläche (Hinweise, aktive Einträge) */
+  --color-ocker-wash: #f6ecd6;  /* Hover-Fläche im Goldton (Navigation, Menüs) */
   --color-ocker-text: #7a581b;  /* Ocker als Textfarbe auf hellem Grund (≥ 5:1) */
   --color-error: #a3321f;
   --color-success: #2f6b4a;
