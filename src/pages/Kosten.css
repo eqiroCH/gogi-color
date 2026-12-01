@@ -49,7 +49,7 @@
   gap: var(--space-xs);
   margin-top: var(--space-2xs);
   padding: var(--space-sm);
-  background: var(--color-kalk);
+  background: var(--color-sand);
   border-radius: var(--radius-sm);
   color: var(--color-tinte-soft);
 }

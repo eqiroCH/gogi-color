@@ -8,6 +8,7 @@ export const serviceLinks = services.map((service) => ({
   href: serviceHref(service),
   label: service.name,
   text: service.short,
+  image: service.image,
   hasPage: Boolean(service.page),
 }))
 

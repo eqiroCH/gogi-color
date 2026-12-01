@@ -49,10 +49,10 @@ selbst gehostet über `@fontsource-variable/*` und werden in `src/main.jsx` impo
 
 | Token | Wert | Verwendung | Kontrast |
 |---|---|---|---|
-| `--color-kalk` | `#f5f2eb` | Seitenhintergrund (Standard-Abschnitt) | – |
+| `--color-kalk` | `#ffffff` | Seitenhintergrund Weiss (Standard-Abschnitt) | – |
 | `--color-papier` | `#ffffff` | Karten, Panels, Formulare | – |
-| `--color-sand` | `#ebe5d9` | Alternativer Abschnitt (`.section--alt`) | – |
-| `--color-sand-dark` | `#ded6c6` | Bild-Platzhalter, Flächen auf Sand | – |
+| `--color-sand` | `#f3f5f4` | Alternativer Abschnitt, helles Grüngrau; Flächen in Menüs und Formularen | – |
+| `--color-sand-dark` | `#e6eae8` | Flächen auf Grüngrau, Hover | – |
 | `--color-tinte` | `#1d2421` | Haupttext, Überschriften | 14:1 auf Kalk |
 | `--color-tinte-soft` | `#4a524d` | Fliesstext sekundär, Leads | 7.2:1 Kalk, 6.4:1 Sand |
 | `--color-tinte-muted` | `#5d635d` | Meta, Quellen, Beschriftungen | 5.5:1 Kalk, 4.9:1 Sand |
@@ -63,8 +63,8 @@ selbst gehostet über `@fontsource-variable/*` und werden in `src/main.jsx` impo
 | `--color-ocker-light` | `#e7c98a` | Ocker als Text auf Tannengrün | 7.7:1 |
 | `--color-ocker-pale` | `#f3e6c8` | Helle Hinweisflächen, Icon-Kacheln | Tinte 12.8:1 |
 | `--color-ocker-text` | `#7a581b` | Ocker als **Text** auf hell (Kleintitel, Nummern) | 5.2:1 Sand, 5.8:1 Kalk |
-| `--color-line` | `#d9d2c4` | Haarlinien (dekorativ) | – |
-| `--color-line-strong` | `#8c8576` | Rahmen von Eingabefeldern | 3.7:1 |
+| `--color-line` | `#e1e5e3` | Haarlinien (dekorativ) | – |
+| `--color-line-strong` | `#868c88` | Rahmen von Eingabefeldern | ≥ 3:1 auf Weiss |
 | `--color-error` / `--color-success` | `#a3321f` / `#2f6b4a` | Formularmeldungen | 6.9:1 |
 
 **Semantische Variablen** (wechseln auf dunklem Grund automatisch): `--bg`, `--surface`, `--text`,
@@ -131,7 +131,7 @@ Ocker **nie** als Textfarbe auf hellem Grund (zu wenig Kontrast), dafür gibt es
 | `.stack` | Abstand zwischen Geschwistern (`--stack` setzen, Standard 16 px) |
 | `.visually-hidden`, `.text-soft`, `.text-muted`, `.nowrap`, `.tabular` | Hilfsklassen |
 
-**Reihenfolge der Hintergründe:** Kalk und Sand abwechseln. Höchstens **ein** dunkler Abschnitt
+**Reihenfolge der Hintergründe:** Weiss (`--default`) und Grüngrau (`--alt`) abwechseln. Höchstens **ein** dunkler Abschnitt
 (`ProcessSteps` oder ein eigener) pro Seite, plus CTA-Tafel und Footer. Nie zwei Sand-Abschnitte direkt hintereinander.
 
 ---
@@ -455,3 +455,10 @@ oder `.feature-grid`) + `ContactList`. Die mobile Leiste ist hier aus.
 **Impressum/Datenschutz:** `PageHeader eyebrow="Rechtliches"` → `Section width="narrow"` mit `.prose`.
 
 **404:** `PageHeader` mit zwei Buttons → `ServiceCards`.
+
+## Navigation (Stand Dezember 2026)
+
+- Kopfzeile weiss, halbtransparent mit Unschärfe (auf `::before`, damit das fixierte Handy-Menü nicht an den Header gebunden wird). Beim Scrollen weicher Schatten statt Linie.
+- Desktop: Punkte als runde Flächen, Hover im hellen Goldton (`--color-ocker-wash` `#f6ecd6`), aktive Seite ebenso mit Ockerpunkt. «Leistungen» öffnet eine schwebende Karte (`.dropdown`) mit Vorschaubild, Titel und Kurztext je Leistung; mit der Maus beim Darüberfahren, sonst per Klick/Tastatur.
+- Handy: Menü-Knopf in Tannengrün, Striche drehen sich zum X. Das Menü zeigt Leistungen als Zeilen mit Vorschaubild, weitere Seiten als runde Chips, unten «Offerte anfragen» und Kontakt-Chips. Die Blöcke blenden gestaffelt ein.
+- Vorschaubilder werden erst nach dem ersten Öffnen geladen.

@@ -1,10 +1,44 @@
 /* ---- Kopfzeile ------------------------------------------------------------ */
+/* Der halbtransparente, unscharfe Hintergrund liegt auf ::before. Läge backdrop-filter
+   auf dem Header selbst, würde das fixierte mobile Menü an den Header gebunden. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--color-kalk);
   border-bottom: 1px solid var(--color-line);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header::before {
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
+  }
+}
+
+/* Beim Scrollen: weicher Schatten statt harter Linie */
+.site-header.is-scrolled {
+  border-bottom-color: transparent;
+  box-shadow: 0 8px 24px -16px rgba(21, 42, 36, 0.35);
+}
+
+/* Mobiles Menü offen: Kopfzeile deckend, damit nichts durchscheint */
+.site-header.is-menu-open {
+  box-shadow: none;
+  border-bottom-color: var(--color-line);
+}
+
+.site-header.is-menu-open::before {
+  background: var(--color-papier);
 }
 
 .site-header__bar {
@@ -41,60 +75,58 @@
   list-style: none;
 }
 
+.site-nav__item {
+  position: relative;
+}
+
+/* Punkte als runde Flächen: beim Hover heller Goldton, aktiv zusätzlich mit Ockerpunkt */
 .site-nav__link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  min-height: var(--tap);
-  padding: 0.5rem 0.75rem;
-  background: none;
+  gap: 0.3rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.875rem;
+  background: transparent;
   border: 0;
+  border-radius: var(--radius-pill);
   color: var(--color-tinte);
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-/* Ockerstrich unter aktivem/gehovertem Punkt */
-.site-nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: 0.3125rem;
-  height: 2px;
-  background: var(--color-ocker);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur) var(--ease);
-}
-
-.site-nav__link:hover::after,
-.site-nav__link[aria-current='page']::after,
-.site-nav__link.is-active::after,
-.site-nav__trigger[aria-expanded='true']::after {
-  transform: scaleX(1);
+.site-nav__link:hover,
+.site-nav__trigger[aria-expanded='true'] {
+  background: var(--color-ocker-wash);
 }
 
 .site-nav__link[aria-current='page'],
 .site-nav__link.is-active {
+  background: var(--color-ocker-wash);
   font-weight: var(--fw-semibold);
 }
 
+.site-nav__link[aria-current='page']::before,
+.site-nav__link.is-active::before {
+  content: '';
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-right: 0.125rem;
+  border-radius: 50%;
+  background: var(--color-ocker);
+}
+
 .site-nav__trigger svg {
+  color: var(--color-tinte-muted);
   transition: transform var(--dur) var(--ease);
 }
 
 .site-nav__trigger[aria-expanded='true'] svg {
   transform: rotate(180deg);
-}
-
-/* Trigger hat rechts das Icon – Strich nur unter dem Text */
-.site-nav__trigger::after {
-  right: calc(0.75rem + 1.25rem);
 }
 
 @media (min-width: 64em) {
@@ -112,30 +144,42 @@
 
 @media (min-width: 80em) {
   .site-nav__list {
-    gap: 0.5rem;
+    gap: 0.25rem;
   }
 }
 
-/* ---- Leistungs-Menü (Mega-Menü) ------------------------------------------- */
-.mega {
+/* ---- Leistungs-Menü (Desktop): schwebende Karte unter «Leistungen» ------- */
+.dropdown {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
+  top: calc(100% + 0.75rem);
+  left: -0.5rem;
+  width: min(46rem, calc(100vw - 2 * var(--gutter)));
+  padding: 0.75rem;
   background: var(--color-papier);
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-  box-shadow: var(--shadow-2);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 60px -24px rgba(21, 42, 36, 0.35), 0 4px 14px -6px rgba(21, 42, 36, 0.12);
   visibility: hidden;
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-6px) scale(0.985);
+  transform-origin: top left;
   transition:
     opacity var(--dur) var(--ease),
     transform var(--dur) var(--ease),
     visibility 0s linear var(--dur);
 }
 
-.mega.is-open {
+/* Unsichtbare Brücke zwischen Knopf und Karte, damit die Maus sie erreicht */
+.dropdown::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.875rem;
+  height: 0.875rem;
+}
+
+.dropdown.is-open {
   visibility: visible;
   opacity: 1;
   transform: none;
@@ -144,87 +188,119 @@
     transform var(--dur) var(--ease);
 }
 
-.mega__inner {
+.dropdown__list {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-  gap: var(--space-2xl);
-  padding-block: var(--space-lg) var(--space-xl);
-}
-
-.mega__list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2xs) var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.mega__link {
-  display: grid;
-  align-content: start;
-  gap: 0.375rem;
-  height: 100%;
-  padding: var(--space-sm) 0 var(--space-xs);
-  border-top: 1px solid var(--color-line);
-  color: inherit;
-  text-decoration: none;
-}
-
-.mega__title {
+.dropdown__link {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.875rem;
+  height: 100%;
+  padding: 0.625rem;
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.dropdown__link:hover,
+.dropdown__link:focus-visible {
+  background: var(--color-ocker-wash);
+}
+
+.dropdown__link[aria-current='page'] {
+  background: var(--color-ocker-pale);
+}
+
+.dropdown__thumb {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: var(--color-sand-dark);
+}
+
+.dropdown__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease);
+}
+
+.dropdown__link:hover .dropdown__thumb img {
+  transform: scale(1.06);
+}
+
+.dropdown__body {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.dropdown__title {
   color: var(--color-tinte);
   font-family: var(--font-serif);
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   font-weight: var(--fw-semibold);
   line-height: 1.25;
 }
 
-.mega__title svg {
-  flex: none;
-  color: var(--color-ocker-text);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+.dropdown__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--color-tinte-soft);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
 }
 
-.mega__link:hover .mega__title svg,
-.mega__link:focus-visible .mega__title svg {
-  opacity: 1;
-  transform: none;
+.dropdown__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-sand);
+  border-radius: var(--radius-md);
+  color: var(--color-tinte-soft);
+  font-size: var(--fs-sm);
 }
 
-.mega__link:hover .mega__title {
+.dropdown__footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdown__footer span::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-ocker);
+}
+
+.dropdown__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--color-tanne);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.dropdown__all:hover {
   text-decoration: underline;
-  text-decoration-color: var(--color-ocker);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-}
-
-.mega__link[aria-current='page'] {
-  border-top: 3px solid var(--color-ocker);
-  padding-top: calc(var(--space-sm) - 2px);
-}
-
-.mega__text {
-  color: var(--color-tinte-soft);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-}
-
-.mega__aside {
-  display: grid;
-  align-content: start;
-  gap: var(--space-sm);
-  padding-left: var(--space-lg);
-  border-left: 1px solid var(--color-line);
-}
-
-.mega__lead {
-  color: var(--color-tinte-soft);
-  font-size: var(--fs-sm);
+  text-underline-offset: 0.2em;
 }
 
 /* ---- Menü-Knopf (mobil) --------------------------------------------------- */
@@ -232,21 +308,57 @@
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.625rem;
   min-height: var(--tap);
-  padding: 0.5rem 0.75rem 0.5rem 0.875rem;
-  background: transparent;
-  border: 1.5px solid var(--color-tinte);
+  padding: 0.5rem 0.625rem 0.5rem 1rem;
+  background: var(--color-tanne);
+  border: 0;
   border-radius: var(--radius-pill);
-  color: var(--color-tinte);
+  color: var(--color-papier);
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
   line-height: 1;
+  transition: background-color var(--dur-fast) var(--ease);
 }
 
 .menu-toggle[aria-expanded='true'] {
   background: var(--color-tinte);
-  color: var(--color-kalk);
+}
+
+/* Zwei Striche, die sich beim Öffnen zum X drehen */
+.menu-toggle__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.menu-toggle__icon span {
+  position: absolute;
+  width: 0.875rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--dur) var(--ease);
+}
+
+.menu-toggle__icon span:first-child {
+  transform: translateY(-3px);
+}
+
+.menu-toggle__icon span:last-child {
+  transform: translateY(3px);
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon span:first-child {
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon span:last-child {
+  transform: rotate(-45deg);
 }
 
 @media (min-width: 64em) {
@@ -262,23 +374,18 @@
   z-index: 99;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--color-kalk);
+  background: var(--color-papier);
   visibility: hidden;
   opacity: 0;
-  transform: translateY(-8px);
   transition:
     opacity var(--dur) var(--ease),
-    transform var(--dur) var(--ease),
     visibility 0s linear var(--dur);
 }
 
 .mobile-menu.is-open {
   visibility: visible;
   opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--dur) var(--ease),
-    transform var(--dur) var(--ease);
+  transition: opacity var(--dur) var(--ease);
 }
 
 @media (min-width: 64em) {
@@ -289,15 +396,44 @@
 
 .mobile-menu__inner {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-lg);
   padding-block: var(--space-md) calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
 }
 
-.mobile-menu__inner > .eyebrow {
-  margin-bottom: calc(var(--space-sm) * -1);
+/* Blöcke gleiten beim Öffnen gestaffelt herein */
+.mobile-menu__block {
+  display: grid;
+  gap: 0.625rem;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu__block {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 280ms var(--ease),
+      transform 380ms var(--ease);
+  }
+  .mobile-menu.is-open .mobile-menu__block {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 70ms + 40ms);
+  }
+}
+
+.mobile-menu__label {
+  margin: 0;
+  color: var(--color-tinte-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* Leistungen als Zeilen mit Vorschaubild */
 .mobile-menu__services {
+  display: grid;
+  gap: 0.375rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -306,17 +442,45 @@
 .mobile-menu__services a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  min-height: 3.25rem;
-  padding-block: 0.625rem;
-  border-bottom: 1px solid var(--color-line);
+  gap: 0.875rem;
+  min-height: 3.5rem;
+  padding: 0.4375rem 0.875rem 0.4375rem 0.4375rem;
+  background: var(--color-sand);
+  border-radius: var(--radius-md);
   color: var(--color-tinte);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.mobile-menu__services a:active {
+  background: var(--color-sand-dark);
+}
+
+.mobile-menu__services a[aria-current='page'] {
+  background: var(--color-ocker-pale);
+}
+
+.mobile-menu__thumb {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--color-sand-dark);
+}
+
+.mobile-menu__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mobile-menu__service {
+  flex: 1;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: var(--fw-semibold);
   line-height: 1.25;
-  text-decoration: none;
 }
 
 .mobile-menu__services svg {
@@ -324,46 +488,63 @@
   color: var(--color-ocker-text);
 }
 
+/* Weitere Seiten als runde Chips */
 .mobile-menu__links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .mobile-menu__links a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  min-height: 3rem;
-  border-bottom: 1px solid var(--color-line);
+  min-height: var(--tap);
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
   color: var(--color-tinte);
   font-weight: var(--fw-semibold);
   text-decoration: none;
 }
 
-.mobile-menu__services a[aria-current='page'],
+.mobile-menu__links a:active {
+  background: var(--color-sand);
+}
+
 .mobile-menu__links a[aria-current='page'] {
-  color: var(--color-ocker-text);
-  box-shadow: inset 0 -3px 0 var(--color-ocker);
+  border-color: var(--color-ocker);
+  background: var(--color-ocker-pale);
+}
+
+/* Hauptaktion und Kontakt */
+.mobile-menu__cta {
+  gap: 0.75rem;
+  padding-top: var(--space-xs);
 }
 
 .mobile-menu__contact {
   display: grid;
-  gap: 0.125rem;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .mobile-menu__contact a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.625rem;
-  min-height: var(--tap);
-  color: var(--color-tinte-soft);
-  font-weight: var(--fw-medium);
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-tinte);
+  font-weight: var(--fw-semibold);
   text-decoration: none;
 }
 

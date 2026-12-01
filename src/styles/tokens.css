@@ -8,12 +8,12 @@
 
 :root {
   /* ---- Farben: Grundpalette (benannt nach Farbtönen) ---------------------- */
-  --color-kalk: #f5f2eb;        /* Seitenhintergrund, «Kalkweiss» */
+  --color-kalk: #ffffff;        /* Seitenhintergrund: Weiss */
   --color-papier: #ffffff;      /* Karten, Panels, Formulare */
-  --color-sand: #ebe5d9;        /* Alternativer Abschnittshintergrund */
-  --color-sand-dark: #ded6c6;   /* Flächen auf Sand, Hover */
-  --color-tinte: #1d2421;       /* Haupttext, 15:1 auf Kalk */
-  --color-tinte-soft: #4a524d;  /* Fliesstext sekundär, 7:1 auf Kalk */
+  --color-sand: #f3f5f4;        /* Alternativer Abschnittshintergrund: helles Grüngrau */
+  --color-sand-dark: #e6eae8;   /* Flächen auf Sand, Hover */
+  --color-tinte: #1d2421;       /* Haupttext, 16:1 auf Weiss */
+  --color-tinte-soft: #4a524d;  /* Fliesstext sekundär, 8:1 auf Weiss */
   --color-tinte-muted: #5d635d; /* Meta, Quellen, ≥ 4.9:1 auch auf Sand */
   --color-tanne: #1e3a32;       /* Tannengrün: dunkle Abschnitte, Footer */
   --color-tanne-light: #2a4a40; /* Karten/Linien auf Tannengrün */
@@ -21,15 +21,16 @@
   --color-ocker: #c8963e;       /* Markenakzent & Hauptbutton (Text darauf: Tinte, 6:1) */
   --color-ocker-hover: #b5842f;
   --color-ocker-light: #e7c98a; /* Ocker auf dunklem Grund (Text ok, 7.7:1 auf Tanne) */
-  --color-ocker-pale: #f3e6c8;  /* Sehr helle Ockerfläche (Hinweise) */
+  --color-ocker-pale: #f3e6c8;  /* Sehr helle Ockerfläche (Hinweise, aktive Einträge) */
+  --color-ocker-wash: #f6ecd6;  /* Hover-Fläche im Goldton (Navigation, Menüs) */
   --color-ocker-text: #7a581b;  /* Ocker als Textfarbe auf hellem Grund (≥ 5:1) */
   --color-error: #a3321f;
   --color-success: #2f6b4a;
 
   /* Linien */
-  --color-line: #d9d2c4;        /* Haarlinien auf Kalk/Sand (dekorativ) */
-  --color-line-strong: #8c8576; /* Rahmen von Eingabefeldern (≥ 3:1) */
-  --color-line-dark: rgba(245, 242, 235, 0.18); /* Haarlinien auf Tannengrün */
+  --color-line: #e1e5e3;        /* Haarlinien auf Weiss/Grüngrau (dekorativ) */
+  --color-line-strong: #868c88; /* Rahmen von Eingabefeldern (≥ 3:1) */
+  --color-line-dark: rgba(255, 255, 255, 0.16); /* Haarlinien auf Tannengrün */
 
   /* ---- Semantische Farben (in .on-dark umdefiniert) ----------------------- */
   --bg: var(--color-kalk);
