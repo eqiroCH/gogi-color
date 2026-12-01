@@ -1,4 +1,4 @@
-// Fusszeile (Tannengrün): Marke, Leistungen, Informationen, Kontakt, Rechtliches.
+// Fusszeile (Anthrazit): Marke, Leistungen, Informationen, Kontakt, Rechtliches.
 // Das Jahr wird erst im Browser gesetzt (Vorrendern/Hydration bleiben gleich).
 import { useEffect, useState } from 'react'
 import Logo from './Logo'

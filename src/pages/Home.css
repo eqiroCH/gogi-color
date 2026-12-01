@@ -37,7 +37,7 @@
 .home-hero__title-rest {
   display: block;
   margin-top: 0.08em;
-  color: var(--color-tanne);
+  color: var(--color-anthrazit);
   font-weight: 400;
 }
 
@@ -178,7 +178,7 @@
   width: 1.5rem;
   height: 1.5rem;
   margin-bottom: 0.375rem;
-  color: var(--color-tanne);
+  color: var(--color-anthrazit);
 }
 
 .home-facts__title {
@@ -248,7 +248,7 @@
   height: 3rem;
   background: var(--color-ocker-pale);
   border-radius: var(--radius-sm);
-  color: var(--color-tanne);
+  color: var(--color-anthrazit);
 }
 
 .home-audience__text {
@@ -534,7 +534,7 @@
 
 .home-contact__tip svg {
   flex: none;
-  color: var(--color-tanne);
+  color: var(--color-anthrazit);
 }
 
 .home-contact__subtitle {

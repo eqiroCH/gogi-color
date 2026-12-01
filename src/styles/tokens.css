@@ -1,6 +1,6 @@
 /* ==========================================================================
    Gogi Color – Design-Tokens
-   Idee: «Ladenschild & Farbmuster». Tannengrün und Ocker wie ein altes Zürcher
+   Idee: «Ladenschild & Farbmuster». Anthrazit und Ocker wie ein altes Zürcher
    Ladenschild, Kalkweiss als ruhige Wandfläche, scharfe Kanten wie frisch
    abgeklebt. Alle Werte hier zentral; Komponenten verwenden nur diese Variablen.
    Doku: DESIGN.md
@@ -10,27 +10,27 @@
   /* ---- Farben: Grundpalette (benannt nach Farbtönen) ---------------------- */
   --color-kalk: #ffffff;        /* Seitenhintergrund: Weiss */
   --color-papier: #ffffff;      /* Karten, Panels, Formulare */
-  --color-sand: #f3f5f4;        /* Alternativer Abschnittshintergrund: helles Grüngrau */
-  --color-sand-dark: #e6eae8;   /* Flächen auf Sand, Hover */
-  --color-tinte: #1d2421;       /* Haupttext, 16:1 auf Weiss */
-  --color-tinte-soft: #4a524d;  /* Fliesstext sekundär, 8:1 auf Weiss */
-  --color-tinte-muted: #5d635d; /* Meta, Quellen, ≥ 4.9:1 auch auf Sand */
-  --color-tanne: #1e3a32;       /* Tannengrün: dunkle Abschnitte, Footer */
-  --color-tanne-light: #2a4a40; /* Karten/Linien auf Tannengrün */
-  --color-tanne-deep: #152a24;  /* Tiefster Grünton */
+  --color-sand: #f9f2e3;        /* Alternativer Abschnittshintergrund: heller Goldton */
+  --color-sand-dark: #f1e5cb;   /* Flächen auf Goldton, Hover */
+  --color-tinte: #1f1c18;       /* Haupttext, warmes Schwarz, 17:1 auf Weiss */
+  --color-tinte-soft: #4d4842;  /* Fliesstext sekundär, 9:1 auf Weiss */
+  --color-tinte-muted: #625c54; /* Meta, Quellen, ≥ 5.5:1 auch auf Goldton */
+  --color-anthrazit: #26221d;   /* Warmes Anthrazit: dunkle Abschnitte, Footer */
+  --color-anthrazit-light: #36312a; /* Karten/Linien auf Anthrazit */
+  --color-anthrazit-deep: #1a1713; /* Tiefster Ton (Hover auf dunklen Knöpfen) */
   --color-ocker: #c8963e;       /* Markenakzent & Hauptbutton (Text darauf: Tinte, 6:1) */
   --color-ocker-hover: #b5842f;
-  --color-ocker-light: #e7c98a; /* Ocker auf dunklem Grund (Text ok, 7.7:1 auf Tanne) */
+  --color-ocker-light: #e7c98a; /* Ocker auf dunklem Grund (Text ok, 10:1 auf Anthrazit) */
   --color-ocker-pale: #f3e6c8;  /* Sehr helle Ockerfläche (Hinweise, aktive Einträge) */
   --color-ocker-wash: #f6ecd6;  /* Hover-Fläche im Goldton (Navigation, Menüs) */
   --color-ocker-text: #7a581b;  /* Ocker als Textfarbe auf hellem Grund (≥ 5:1) */
   --color-error: #a3321f;
-  --color-success: #2f6b4a;
+  --color-success: #7a581b;
 
   /* Linien */
-  --color-line: #e1e5e3;        /* Haarlinien auf Weiss/Grüngrau (dekorativ) */
-  --color-line-strong: #868c88; /* Rahmen von Eingabefeldern (≥ 3:1) */
-  --color-line-dark: rgba(255, 255, 255, 0.16); /* Haarlinien auf Tannengrün */
+  --color-line: #ebe4d6;        /* Haarlinien auf Weiss/Goldton (dekorativ) */
+  --color-line-strong: #8d8679; /* Rahmen von Eingabefeldern (≥ 3:1) */
+  --color-line-dark: rgba(255, 255, 255, 0.16); /* Haarlinien auf Anthrazit */
 
   /* ---- Semantische Farben (in .on-dark umdefiniert) ----------------------- */
   --bg: var(--color-kalk);
@@ -42,8 +42,8 @@
   --accent: var(--color-ocker);
   --accent-text: var(--color-ocker-text);
   --line: var(--color-line);
-  --link: var(--color-tanne);
-  --focus-ring: var(--color-tanne);
+  --link: var(--color-anthrazit);
+  --focus-ring: var(--color-anthrazit);
 
   /* ---- Typografie --------------------------------------------------------- */
   --font-serif: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
@@ -106,9 +106,9 @@
 
   /* ---- Linien & Schatten -------------------------------------------------- */
   --border: 1px solid var(--line);
-  --shadow-1: 0 1px 2px rgba(29, 36, 33, 0.06), 0 1px 1px rgba(29, 36, 33, 0.04);
-  --shadow-2: 0 18px 40px -18px rgba(21, 42, 36, 0.35), 0 2px 6px rgba(21, 42, 36, 0.06);
-  --shadow-bar: 0 -8px 24px -12px rgba(21, 42, 36, 0.28);
+  --shadow-1: 0 1px 2px rgba(31, 28, 24, 0.06), 0 1px 1px rgba(31, 28, 24, 0.04);
+  --shadow-2: 0 18px 40px -18px rgba(38, 34, 29, 0.35), 0 2px 6px rgba(38, 34, 29, 0.06);
+  --shadow-bar: 0 -8px 24px -12px rgba(38, 34, 29, 0.28);
 
   /* ---- Bewegung ----------------------------------------------------------- */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -134,11 +134,11 @@
    dunklem Hintergrund die Klasse .on-dark setzen (.section--dark hat sie eingebaut). */
 .on-dark,
 .section--dark {
-  --bg: var(--color-tanne);
-  --surface: var(--color-tanne-light);
+  --bg: var(--color-anthrazit);
+  --surface: var(--color-anthrazit-light);
   --text: var(--color-kalk);
-  --text-soft: #c9d3cc;
-  --text-muted: #a9b7ae;
+  --text-soft: #d8d1c5;   /* warmes Hellgrau auf Anthrazit, 11:1 */
+  --text-muted: #b5ac9e;  /* 7.5:1 auf Anthrazit */
   --heading: var(--color-kalk);
   --accent-text: var(--color-ocker-light);
   --line: var(--color-line-dark);

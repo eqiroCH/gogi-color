@@ -59,7 +59,7 @@ fieldset {
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #6a6f6a;
+  color: #6f6a62;
 }
 
 .input:hover,
@@ -239,7 +239,7 @@ fieldset {
 .upload svg {
   width: 1.75rem;
   height: 1.75rem;
-  color: var(--color-tanne);
+  color: var(--color-anthrazit);
 }
 
 .upload__title {
